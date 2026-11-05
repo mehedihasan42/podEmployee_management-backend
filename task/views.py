@@ -6,9 +6,33 @@ from .serializers import TaskSerializers
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.exceptions import ValidationError
+from employees.models import Employee
+from rest_framework.permissions import BasePermission
+from functools import wraps
 
 # Create your views here.
+class IsAdmin(BasePermission):
+
+    message = "Permission denied. Admin only."
+
+    def has_permission(self, request, view):
+
+        if not request.user or not request.user.is_authenticated:
+            return False
+
+        try:
+            employee = Employee.objects.get(
+                employee_id=request.user.employee_id
+            )
+            return employee.role == 'Admin'
+
+        except Employee.DoesNotExist:
+            return False
+
+
 class TaskApiView(APIView):
+    permission_classes = [IsAdmin]
+    
     def get(self,request):
 
         task = Task.objects.all().order_by("-created_at")

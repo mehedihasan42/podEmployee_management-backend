@@ -9,6 +9,7 @@ class Task(models.Model):
     ]
 
     STATUS = [
+        ('todo','To do'),
         ('progress','Progress'),
         ('review','Review'),
         ('done','Done')
