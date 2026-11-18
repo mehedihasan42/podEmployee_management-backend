@@ -134,9 +134,6 @@ class LeaveRequestByIDApiVIew(APIView):
         
         leave_requests = LeaveRequest.objects.filter(employee_id=pk).order_by("-created_at")  
 
-        if not leave_requests.exists():
-            return Response({"details":"No leave requests found for this employee"},status=status.HTTP_404_NOT_FOUND)
-
         serializer = LeaveRequestSerializer(leave_requests,many=True)    
 
         return Response(serializer.data,status=status.HTTP_200_OK)
