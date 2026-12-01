@@ -20,6 +20,8 @@ class Employee(models.Model):
     address = models.CharField(max_length=200,blank=True,null=True)
     password = models.CharField(max_length=200,blank=True,null=True)
     role = models.CharField(choices=USER_ROLE,default='User',max_length=100,blank=True,null=True)
+    core_role_title = models.CharField(max_length=100,blank=True,null=True)
+    core_role_des = models.CharField(max_length=100,blank=True,null=True)
     is_active = models.BooleanField(default=True)
 
     email = models.EmailField(
